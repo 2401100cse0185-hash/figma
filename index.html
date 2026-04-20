@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Figma Prototype – Heart Animation</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      background: #e8e8e8;
+      font-family: 'Inter', sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 40px 20px 60px;
+      color: #333;
+    }
+
+    .page-title {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: #888;
+      margin-bottom: 36px;
+    }
+
+    /* Frames row */
+    .frames-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 0;
+      margin-bottom: 32px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .frame-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .frame-label-top {
+      font-size: 11px;
+      font-weight: 600;
+      color: #333;
+      align-self: flex-start;
+    }
+
+    .figma-frame {
+      width: 160px;
+      height: 160px;
+      background: #fff;
+      border-radius: 4px;
+      border: 2px solid #4A90E2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .figma-badge {
+      position: absolute;
+      top: -2px;
+      left: -2px;
+      background: #4A90E2;
+      color: #fff;
+      font-size: 9px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 3px 0 3px 0;
+      letter-spacing: 0.5px;
+    }
+
+    .frame-caption {
+      font-size: 11px;
+      color: #999;
+      letter-spacing: 0.3px;
+    }
+
+    /* Arrow between frames */
+    .arrow-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 0 18px;
+      margin-top: 36px;
+    }
+
+    .arrow-line {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      color: #888;
+      font-size: 18px;
+    }
+
+    .arrow-text {
+      font-size: 10px;
+      color: #999;
+      text-align: center;
+      line-height: 1.5;
+    }
+
+    /* SVG Hearts in frames */
+    .heart-outline {
+      width: 60px;
+      height: 60px;
+    }
+
+    .heart-filled {
+      width: 100px;
+      height: 100px;
+    }
+
+    /* Divider */
+    .divider {
+      width: 100%;
+      max-width: 520px;
+      height: 1px;
+      background: #ccc;
+      margin: 4px 0 28px;
+    }
+
+    /* Preview label */
+    .preview-label {
+      font-size: 14px;
+      font-weight: 500;
+      color: #444;
+      margin-bottom: 20px;
+    }
+
+    /* Interactive preview */
+    .preview-frame {
+      width: 280px;
+      height: 280px;
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 2px 16px rgba(0, 0, 0, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      user-select: none;
+      position: relative;
+    }
+
+    .preview-heart {
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), fill 0.3s ease;
+      transform-origin: center;
+    }
+
+    .preview-frame.liked .preview-heart {
+      animation: heartPop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    @keyframes heartPop {
+      0% {
+        transform: scale(1);
+      }
+
+      40% {
+        transform: scale(1.35);
+      }
+
+      70% {
+        transform: scale(0.9);
+      }
+
+      100% {
+        transform: scale(1.1);
+      }
+    }
+
+    /* Sparkles */
+    .sparkle {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #e05a6e;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .preview-frame.liked .sparkle {
+      animation: sparkleOut 0.5s ease-out forwards;
+    }
+
+    .sparkle:nth-child(1) {
+      top: 30%;
+      left: 15%;
+      animation-delay: 0.05s !important;
+    }
+
+    .sparkle:nth-child(2) {
+      top: 15%;
+      left: 50%;
+      animation-delay: 0.1s !important;
+    }
+
+    .sparkle:nth-child(3) {
+      top: 30%;
+      right: 15%;
+      animation-delay: 0.07s !important;
+    }
+
+    .sparkle:nth-child(4) {
+      bottom: 30%;
+      left: 20%;
+      animation-delay: 0.12s !important;
+    }
+
+    .sparkle:nth-child(5) {
+      bottom: 20%;
+      right: 20%;
+      animation-delay: 0.09s !important;
+    }
+
+    @keyframes sparkleOut {
+      0% {
+        opacity: 1;
+        transform: scale(1) translate(0, 0);
+      }
+
+      100% {
+        opacity: 0;
+        transform: scale(0) translate(var(--tx), var(--ty));
+      }
+    }
+
+    .hint-text {
+      margin-top: 14px;
+      font-size: 12px;
+      color: #aaa;
+      letter-spacing: 0.3px;
+    }
+
+    .reset-text {
+      margin-top: 6px;
+      font-size: 11px;
+      color: #bbb;
+      letter-spacing: 0.3px;
+    }
+
+    /* Footer */
+    .footer {
+      margin-top: 48px;
+      font-size: 12px;
+      color: #aaa;
+      text-align: center;
+      line-height: 1.8;
+    }
+  </style>
+</head>
+
+<body>
+
+  <p class="page-title">Figma Prototype — Heart Animation</p>
+
+  <!-- Frames diagram -->
+  <div class="frames-row">
+    <!-- Frame 1 -->
+    <div class="frame-wrap">
+      <span class="frame-label-top">Frame 1</span>
+      <div class="figma-frame">
+        <span class="figma-badge">Frame 1</span>
+        <svg class="heart-outline" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path
+            d="M50 75 C50 75 15 52 15 30 C15 19 23 11 33 11 C40 11 47 16 50 22 C53 16 60 11 67 11 C77 11 85 19 85 30 C85 52 50 75 50 75Z"
+            stroke="#bbb" stroke-width="4" fill="none" stroke-linejoin="round" />
+        </svg>
+      </div>
+      <span class="frame-caption">small · empty</span>
+    </div>
+
+    <!-- Arrow -->
+    <div class="arrow-box">
+      <div class="arrow-line">→</div>
+      <div class="arrow-text">On Click<br>Smart Animate</div>
+    </div>
+
+    <!-- Frame 2 -->
+    <div class="frame-wrap">
+      <span class="frame-label-top">Frame 2</span>
+      <div class="figma-frame">
+        <span class="figma-badge">Frame 2</span>
+        <svg class="heart-filled" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+          <path
+            d="M50 75 C50 75 15 52 15 30 C15 19 23 11 33 11 C40 11 47 16 50 22 C53 16 60 11 67 11 C77 11 85 19 85 30 C85 52 50 75 50 75Z"
+            fill="#e05a6e" stroke="none" />
+        </svg>
+      </div>
+      <span class="frame-caption">big · red filled</span>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <p class="preview-label">Click the heart to preview</p>
+
+  <!-- Interactive preview -->
+  <div class="preview-frame" id="previewFrame" onclick="toggleHeart()">
+    <span class="sparkle" style="--tx:-20px;--ty:-20px"></span>
+    <span class="sparkle" style="--tx:0px;--ty:-25px"></span>
+    <span class="sparkle" style="--tx:20px;--ty:-20px"></span>
+    <span class="sparkle" style="--tx:-18px;--ty:18px"></span>
+    <span class="sparkle" style="--tx:18px;--ty:18px"></span>
+
+    <svg id="previewHeart" class="preview-heart" width="90" height="90" viewBox="0 0 100 100"
+      xmlns="http://www.w3.org/2000/svg">
+      <path id="heartPath"
+        d="M50 75 C50 75 15 52 15 30 C15 19 23 11 33 11 C40 11 47 16 50 22 C53 16 60 11 67 11 C77 11 85 19 85 30 C85 52 50 75 50 75Z"
+        fill="none" stroke="#ccc" stroke-width="4" stroke-linejoin="round" />
+    </svg>
+  </div>
+
+  <p class="hint-text" id="hintText">tap to animate</p>
+  <p class="reset-text" id="resetText">click again to reset</p>
+
+  <!-- Footer -->
+  <div class="footer">
+    Saispoorthi Gampa · Student ID: 202607003
+  </div>
+
+  <script>
+    let liked = false;
+
+    function toggleHeart() {
+      const frame = document.getElementById('previewFrame');
+      const path = document.getElementById('heartPath');
+      const hint = document.getElementById('hintText');
+
+      liked = !liked;
+
+      // Remove and re-add class to restart animation
+      frame.classList.remove('liked');
+      void frame.offsetWidth; // reflow
+
+      if (liked) {
+        path.setAttribute('fill', '#e05a6e');
+        path.setAttribute('stroke', 'none');
+        frame.classList.add('liked');
+        hint.textContent = '❤️ Liked!';
+      } else {
+        path.setAttribute('fill', 'none');
+        path.setAttribute('stroke', '#ccc');
+        hint.textContent = 'tap to animate';
+      }
+    }
+  </script>
+</body>
+
+</html>
